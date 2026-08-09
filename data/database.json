@@ -1,0 +1,17 @@
+{
+    "transactions": [
+        {
+            "type": "Income",
+            "category": "Savings",
+            "amount": 1500.0,
+            "date": "Imported"
+        },
+        {
+            "type": "Expense",
+            "category": "Food",
+            "amount": 500.0,
+            "date": "Imported"
+        }
+    ],
+    "budget": 1000.0
+}

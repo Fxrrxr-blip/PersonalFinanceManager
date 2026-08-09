@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Personal Finance Manager</title>
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 80% 10%,
+            rgba(108,99,255,0.13),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #070a12,
+            #0d1320,
+            #090e19
+        );
+
+    color: #f5f7fb;
+
+    min-height: 100vh;
+
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+
+    position: fixed;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 255px;
+
+    padding: 28px 18px;
+
+    background:
+        rgba(7,11,20,0.88);
+
+    border-right:
+        1px solid rgba(255,255,255,0.07);
+
+    backdrop-filter: blur(25px);
+
+    z-index: 100;
+
+}
+
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 48px;
+
+}
+
+
+.brand-icon {
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6c63ff,
+            #a855f7
+        );
+
+    box-shadow:
+        0 10px 30px
+        rgba(108,99,255,0.3);
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+}
+
+
+.brand h2 {
+
+    font-size: 16px;
+
+}
+
+
+.brand span {
+
+    display: block;
+
+    margin-top: 3px;
+
+    color: #697386;
+
+    font-size: 10px;
+
+}
+
+
+.nav-title {
+
+    margin: 0 12px 12px;
+
+    color: #555f73;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.7px;
+
+}
+
+
+.nav {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+
+.nav a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 14px;
+
+    color: #8791a3;
+
+    text-decoration: none;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    transition:
+        background .2s,
+        color .2s,
+        transform .2s;
+
+}
+
+
+.nav a:hover,
+.nav a.active {
+
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(108,99,255,0.18),
+            rgba(108,99,255,0.05)
+        );
+
+    transform: translateX(3px);
+
+}
+
+
+.sidebar-footer {
+
+    position: absolute;
+
+    left: 18px;
+    right: 18px;
+    bottom: 25px;
+
+    padding: 14px;
+
+    border:
+        1px solid rgba(255,255,255,0.06);
+
+    border-radius: 12px;
+
+    background:
+        rgba(255,255,255,0.035);
+
+    color: #626d80;
+
+    font-size: 10px;
+
+    text-align: center;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main {
+
+    width: calc(100% - 255px);
+
+    margin-left: 255px;
+
+    padding: 35px 42px 60px;
+
+}
+
+
+.topbar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 32px;
+
+}
+
+
+.topbar h1 {
+
+    font-size: 29px;
+
+    letter-spacing: -0.8px;
+
+}
+
+
+.topbar p {
+
+    margin-top: 5px;
+
+    color: #737e91;
+
+    font-size: 13px;
+
+}
+
+
+.status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #7d8799;
+
+    font-size: 12px;
+
+}
+
+
+.status-dot {
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #4ade80;
+
+    box-shadow:
+        0 0 14px #4ade80;
+
+}
+
+
+/* =========================================================
+   FLASH MESSAGES
+========================================================= */
+
+.flash-container {
+
+    margin-bottom: 20px;
+
+}
+
+
+.flash {
+
+    padding: 13px 16px;
+
+    border-radius: 10px;
+
+    margin-bottom: 8px;
+
+    font-size: 12px;
+
+    border: 1px solid
+        rgba(255,255,255,0.08);
+
+}
+
+
+.flash-success {
+
+    background:
+        rgba(74,222,128,0.09);
+
+    color: #86efac;
+
+}
+
+
+.flash-warning {
+
+    background:
+        rgba(250,204,21,0.09);
+
+    color: #fde047;
+
+}
+
+
+.flash-error {
+
+    background:
+        rgba(251,113,133,0.09);
+
+    color: #fda4af;
+
+}
+
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap: 18px;
+
+    margin-bottom: 22px;
+
+}
+
+
+.stat-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 22px;
+
+    border:
+        1px solid rgba(255,255,255,0.07);
+
+    border-radius: 16px;
+
+    background:
+        rgba(255,255,255,0.045);
+
+    backdrop-filter: blur(15px);
+
+    transition:
+        transform .2s,
+        border .2s;
+
+}
+
+
+.stat-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 80px;
+    height: 80px;
+
+    right: -25px;
+    bottom: -30px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(108,99,255,0.07);
+
+}
+
+
+.stat-card:hover {
+
+    transform: translateY(-3px);
+
+    border-color:
+        rgba(167,139,250,0.2);
+
+}
+
+
+.stat-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+.stat-label {
+
+    color: #818b9e;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: .7px;
+
+}
+
+
+.stat-icon {
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background:
+        rgba(255,255,255,0.06);
+
+}
+
+
+.stat-value {
+
+    margin-top: 14px;
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+}
+
+
+.balance-value {
+
+    color: #a78bfa;
+
+}
+
+
+.income-value {
+
+    color: #4ade80;
+
+}
+
+
+.expense-value {
+
+    color: #fb7185;
+
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1.4fr
+        .9fr;
+
+    gap: 20px;
+
+}
+
+
+/* =========================================================
+   PANELS
+========================================================= */
+
+.panel {
+
+    margin-bottom: 20px;
+
+    padding: 24px;
+
+    border:
+        1px solid rgba(255,255,255,0.07);
+
+    border-radius: 16px;
+
+    background:
+        rgba(255,255,255,0.045);
+
+    backdrop-filter: blur(15px);
+
+}
+
+
+.panel-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+
+}
+
+
+.panel-header h2 {
+
+    font-size: 15px;
+
+}
+
+
+.panel-header span {
+
+    color: #687386;
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================================
+   BUDGET
+========================================================= */
+
+.budget-number {
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+}
+
+
+.budget-number span {
+
+    color: #697486;
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+}
+
+
+.progress {
+
+    height: 9px;
+
+    margin: 18px 0 12px;
+
+    overflow: hidden;
+
+    border-radius: 50px;
+
+    background:
+        rgba(255,255,255,0.08);
+
+}
+
+
+.progress-bar {
+
+    height: 100%;
+
+    width: 0;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            #6c63ff,
+            #a78bfa
+        );
+
+    transition:
+        width .7s ease;
+
+}
+
+
+.budget-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #737e90;
+
+    font-size: 11px;
+
+}
+
+
+.budget-form {
+
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 18px;
+
+}
+
+
+/* =========================================================
+   FORMS
+========================================================= */
+
+.form-group {
+
+    margin-bottom: 15px;
+
+}
+
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #8993a5;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: .5px;
+
+}
+
+
+input {
+
+    width: 100%;
+
+    padding: 12px 13px;
+
+    outline: none;
+
+    border:
+        1px solid rgba(255,255,255,0.09);
+
+    border-radius: 9px;
+
+    background:
+        rgba(0,0,0,0.18);
+
+    color: white;
+
+    transition: border .2s;
+
+}
+
+
+input:focus {
+
+    border-color:
+        #746cff;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(108,99,255,0.08);
+
+}
+
+
+input::placeholder {
+
+    color: #4f596b;
+
+}
+
+
+.btn {
+
+    border: none;
+
+    border-radius: 9px;
+
+    padding: 12px;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    transition:
+        transform .15s,
+        filter .15s;
+
+}
+
+
+.btn:hover {
+
+    transform: translateY(-1px);
+
+    filter: brightness(1.12);
+
+}
+
+
+.btn-income {
+
+    width: 100%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #15803d,
+            #16a34a
+        );
+
+}
+
+
+.btn-expense {
+
+    width: 100%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #be123c,
+            #e11d48
+        );
+
+}
+
+
+.btn-purple {
+
+    background:
+        linear-gradient(
+            135deg,
+            #5b54e8,
+            #806cff
+        );
+
+}
+
+
+/* =========================================================
+   TRANSACTIONS
+========================================================= */
+
+.transaction {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 14px 0;
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.055);
+
+}
+
+
+.transaction:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.transaction-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.transaction-icon {
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background:
+        rgba(255,255,255,0.06);
+
+}
+
+
+.transaction-name {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+.transaction-type {
+
+    margin-top: 3px;
+
+    color: #687386;
+
+    font-size: 10px;
+
+}
+
+
+.transaction-amount {
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+.transaction-income {
+
+    color: #4ade80;
+
+}
+
+
+.transaction-expense {
+
+    color: #fb7185;
+
+}
+
+
+.delete-btn {
+
+    margin-left: 9px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #626d80;
+
+    cursor: pointer;
+
+}
+
+
+.delete-btn:hover {
+
+    color: #fb7185;
+
+}
+
+
+.empty {
+
+    padding: 35px;
+
+    color: #626d80;
+
+    font-size: 12px;
+
+    text-align: center;
+
+}
+
+
+/* =========================================================
+   CATEGORIES
+========================================================= */
+
+.category {
+
+    margin-bottom: 17px;
+
+}
+
+
+.category-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 7px;
+
+    font-size: 11px;
+
+}
+
+
+.category-name {
+
+    color: #c7ced9;
+
+}
+
+
+.category-value {
+
+    color: #7c8799;
+
+}
+
+
+.category-bar {
+
+    height: 6px;
+
+    overflow: hidden;
+
+    border-radius: 50px;
+
+    background:
+        rgba(255,255,255,0.07);
+
+}
+
+
+.category-fill {
+
+    height: 100%;
+
+    width: 0;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            #6c63ff,
+            #c084fc
+        );
+
+    transition:
+        width .7s ease;
+
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-row {
+
+    display: flex;
+
+    gap: 8px;
+
+}
+
+
+.search-row input {
+
+    flex: 1;
+
+}
+
+
+.search-results {
+
+    margin-top: 20px;
+
+}
+
+
+.search-result {
+
+    padding: 12px 0;
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.06);
+
+}
+
+
+.search-result:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.result-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+}
+
+
+.result-category {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+.result-date {
+
+    margin-top: 3px;
+
+    color: #697486;
+
+    font-size: 10px;
+
+}
+
+
+/* =========================================================
+   TOOLS
+========================================================= */
+
+.tools {
+
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.tool-btn {
+
+    display: inline-block;
+
+    padding: 10px 14px;
+
+    border:
+        1px solid rgba(255,255,255,0.07);
+
+    border-radius: 8px;
+
+    background:
+        rgba(255,255,255,0.06);
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+}
+
+
+.tool-btn:hover {
+
+    background:
+        rgba(255,255,255,0.11);
+
+}
+
+
+.file-input {
+
+    display: none;
+
+}
+
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.divider {
+
+    height: 1px;
+
+    margin: 22px 0;
+
+    background:
+        rgba(255,255,255,0.07);
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .stats {
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+    .grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .sidebar {
+
+        display: none;
+
+    }
+
+    .main {
+
+        width: 100%;
+
+        margin-left: 0;
+
+        padding: 24px 16px;
+
+    }
+
+    .stats {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .topbar {
+
+        display: block;
+
+    }
+
+    .status {
+
+        margin-top: 12px;
+
+    }
+
+}
+
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(8px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+.panel,
+.stat-card {
+
+    animation:
+        fadeUp .45s ease both;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =======================================================
+     SIDEBAR
+======================================================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            ₱
+        </div>
+
+        <div>
+
+            <h2>Finance Manager</h2>
+
+            <span>
+                Personal Finance System
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="nav-title">
+        MAIN MENU
+    </div>
+
+
+    <nav class="nav">
+
+        <a href="/" class="active">
+            📊 Dashboard
+        </a>
+
+        <a href="#transactions">
+            💳 Transactions
+        </a>
+
+        <a href="#budget">
+            🎯 Monthly Budget
+        </a>
+
+        <a href="#categories">
+            📈 Spending Analysis
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-footer">
+
+        Local Finance System
+
+        <br>
+
+        Your financial data stays
+        on this computer.
+
+    </div>
+
+</aside>
+
+
+<!-- =======================================================
+     MAIN
+======================================================== -->
+
+<main class="main">
+
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h1>
+                Financial Dashboard
+            </h1>
+
+            <p>
+                Here's what's happening with your money.
+            </p>
+
+        </div>
+
+
+        <div class="status">
+
+            <div class="status-dot"></div>
+
+            System Online
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         FLASH MESSAGES
+    ==================================================== -->
+
+    {% with messages =
+        get_flashed_messages(
+            with_categories=true
+        )
+    %}
+
+        {% if messages %}
+
+            <div class="flash-container">
+
+                {% for category, message in messages %}
+
+                    <div class="
+                        flash
+                        {% if category == 'success' %}
+                            flash-success
+                        {% elif category == 'warning' %}
+                            flash-warning
+                        {% else %}
+                            flash-error
+                        {% endif %}
+                    ">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- ===================================================
+         STATISTICS
+    ==================================================== -->
+
+    <section class="stats">
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    CURRENT BALANCE
+                </span>
+
+                <div class="stat-icon">
+                    💰
+                </div>
+
+            </div>
+
+            <div class="
+                stat-value
+                balance-value
+            ">
+
+                ₱{{ "{:,.2f}".format(
+                    finances.net_balance
+                ) }}
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    TOTAL INCOME
+                </span>
+
+                <div class="stat-icon">
+                    ↑
+                </div>
+
+            </div>
+
+            <div class="
+                stat-value
+                income-value
+            ">
+
+                ₱{{ "{:,.2f}".format(
+                    finances.total_income
+                ) }}
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    TOTAL EXPENSES
+                </span>
+
+                <div class="stat-icon">
+                    ↓
+                </div>
+
+            </div>
+
+            <div class="
+                stat-value
+                expense-value
+            ">
+
+                ₱{{ "{:,.2f}".format(
+                    finances.total_expenses
+                ) }}
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    SAVINGS RATE
+                </span>
+
+                <div class="stat-icon">
+                    %
+                </div>
+
+            </div>
+
+            <div class="stat-value">
+
+                {{ "%.1f"|format(
+                    finances.savings_rate
+                ) }}%
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ===================================================
+         MAIN GRID
+    ==================================================== -->
+
+    <div class="grid">
+
+
+        <!-- =================================================
+             LEFT COLUMN
+        ================================================== -->
+
+        <div>
+
+
+            <!-- =============================================
+                 BUDGET
+            ============================================== -->
+
+            <section
+                class="panel"
+                id="budget"
+            >
+
+                <div class="panel-header">
+
+                    <h2>
+                        Monthly Budget
+                    </h2>
+
+                    <span>
+                        Budget Monitor
+                    </span>
+
+                </div>
+
+
+                <div class="budget-number">
+
+                    ₱{{ "{:,.2f}".format(
+                        finances.total_expenses
+                    ) }}
+
+                    <span>
+
+                        /
+
+                        ₱{{ "{:,.2f}".format(
+                            monthly_budget
+                        ) }}
+
+                    </span>
+
+                </div>
+
+
+                <div class="progress">
+
+                    {% set budget_width =
+                        finances.budget_percentage %}
+
+                    {% if budget_width > 100 %}
+
+                        {% set budget_width = 100 %}
+
+                    {% endif %}
+
+                    <div 
+                     .dynamic-progress {
+                        width: {{ budget_width }}%;
+                            }
+                             </style>
+                            <div class="progress-bar dynamic-progress"></div>
+
+                    ></div>
+
+                </div>
+
+
+                <div class="budget-footer">
+
+                    {% if monthly_budget > 0 %}
+
+                        <span>
+
+                            {{ "%.1f"|format(
+                                finances.budget_percentage
+                            ) }}% used
+
+                        </span>
+
+
+                        {% if finances.remaining_budget >= 0 %}
+
+                            <span>
+
+                                ₱{{ "{:,.2f}".format(
+                                    finances.remaining_budget
+                                ) }}
+
+                                remaining
+
+                            </span>
+
+                        {% else %}
+
+                            <span
+                                style="color:#fb7185;"
+                            >
+
+                                ₱{{ "{:,.2f}".format(
+                                    finances.remaining_budget|abs
+                                ) }}
+
+                                over budget
+
+                            </span>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <span>
+                            No budget set
+                        </span>
+
+                        <span>
+                            Set one below
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <form
+                    action="/set-budget"
+                    method="POST"
+                    class="budget-form"
+                >
+
+                    <input
+                        type="number"
+                        name="budget"
+                        step="0.01"
+                        min="0"
+                        placeholder="Enter monthly budget"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        class="btn btn-purple"
+                    >
+
+                        Set Budget
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- =============================================
+                 TRANSACTIONS
+            ============================================== -->
+
+            <section
+                class="panel"
+                id="transactions"
+            >
+
+                <div class="panel-header">
+
+                    <h2>
+                        Recent Transactions
+                    </h2>
+
+                    <span>
+
+                        {{ transactions|length }}
+                        recorded
+
+                    </span>
+
+                </div>
+
+
+                {% if transactions %}
+
+                    {% for transaction in
+                        transactions|reverse %}
+
+                        {% set original_index =
+                            transactions|length
+                            - loop.index %}
+
+
+                        <div class="transaction">
+
+
+                            <div class="transaction-left">
+
+
+                                <div class="transaction-icon">
+
+                                    {% if
+                                        transaction.type.lower()
+                                        == "income"
+                                    %}
+
+                                        ↑
+
+                                    {% else %}
+
+                                        ↓
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div>
+
+                                    <div
+                                        class="transaction-name"
+                                    >
+
+                                        {{
+                                            transaction.category
+                                        }}
+
+                                    </div>
+
+
+                                    <div
+                                        class="transaction-type"
+                                    >
+
+                                        {{
+                                            transaction.type
+                                        }}
+
+                                        {% if
+                                            transaction.date
+                                        %}
+
+                                            ·
+
+                                            {{
+                                                transaction.date
+                                            }}
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div>
+
+                                <span class="
+                                    transaction-amount
+
+                                    {% if
+                                        transaction.type.lower()
+                                        == 'income'
+                                    %}
+
+                                        transaction-income
+
+                                    {% else %}
+
+                                        transaction-expense
+
+                                    {% endif %}
+                                ">
+
+                                    {% if
+                                        transaction.type.lower()
+                                        == "income"
+                                    %}
+
+                                        +
+
+                                    {% else %}
+
+                                        -
+
+                                    {% endif %}
+
+                                    ₱{{ "{:,.2f}".format(
+                                        transaction.amount
+                                    ) }}
+
+                                </span>
+
+
+                                <form
+                                    action="/delete/{{ original_index }}"
+                                    method="POST"
+                                    style="
+                                        display:inline;
+                                    "
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="delete-btn"
+                                        title="Delete transaction"
+                                        onclick="
+                                            return confirm(
+                                                'Delete this transaction?'
+                                            );
+                                        "
+                                    >
+
+                                        ✕
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty">
+
+                        No transactions recorded yet.
+
+                        <br><br>
+
+                        Add your first
+                        income or expense.
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+        </div>
+
+
+        <!-- =================================================
+             RIGHT COLUMN
+        ================================================== -->
+
+        <div>
+
+
+            <!-- =============================================
+                 QUICK TRANSACTION
+            ============================================== -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <h2>
+                        Quick Transaction
+                    </h2>
+
+                    <span>
+                        Add money movement
+                    </span>
+
+                </div>
+
+
+                <!-- INCOME -->
+
+                <form
+                    action="/add-income"
+                    method="POST"
+                >
+
+                    <div class="form-group">
+
+                        <label>
+                            INCOME AMOUNT
+                        </label>
+
+                        <input
+                            type="number"
+                            name="amount"
+                            step="0.01"
+                            min="0"
+                            placeholder="₱ 0.00"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            INCOME CATEGORY
+                        </label>
+
+                        <input
+                            type="text"
+                            name="category"
+                            placeholder="Salary, Allowance..."
+                            required
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-income"
+                    >
+
+                        + Add Income
+
+                    </button>
+
+                </form>
+
+
+                <div class="divider"></div>
+
+
+                <!-- EXPENSE -->
+
+                <form
+                    action="/add-expense"
+                    method="POST"
+                >
+
+                    <div class="form-group">
+
+                        <label>
+                            EXPENSE AMOUNT
+                        </label>
+
+                        <input
+                            type="number"
+                            name="amount"
+                            step="0.01"
+                            min="0"
+                            placeholder="₱ 0.00"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            EXPENSE CATEGORY
+                        </label>
+
+                        <input
+                            type="text"
+                            name="category"
+                            placeholder="Food, Transport..."
+                            required
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-expense"
+                    >
+
+                        − Add Expense
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- =============================================
+                 SPENDING ANALYSIS
+            ============================================== -->
+
+            <section
+                class="panel"
+                id="categories"
+            >
+
+                <div class="panel-header">
+
+                    <h2>
+                        Spending Analysis
+                    </h2>
+
+                    <span>
+                        By category
+                    </span>
+
+                </div>
+
+
+                {% if categories %}
+
+                    {% set category_total =
+                        finances.total_expenses %}
+
+
+                    {% for category, amount
+                        in categories.items() %}
+
+
+                        {% if category_total > 0 %}
+
+                            {% set percentage =
+                                (amount / category_total)
+                                * 100 %}
+
+                        {% else %}
+
+                            {% set percentage = 0 %}
+
+                        {% endif %}
+
+
+                        <div class="category">
+
+
+                            <div class="category-header">
+
+                                <span class="category-name">
+
+                                    {{ category }}
+
+                                </span>
+
+
+                                <span class="category-value">
+
+                                    ₱{{ "{:,.2f}".format(
+                                        amount
+                                    ) }}
+
+                                    ·
+
+                                    {{ "%.1f"|format(
+                                        percentage
+                                    ) }}%
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="category-bar">
+
+                                <div
+                                   <style>
+                                    .cat-fill-{{ loop.index }} {
+                                    width: {{ percentage }}%;
+                                    }
+                                    </style>
+                                    <div class="category-fill cat-fill-{{ loop.index }}"></div>
+
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty">
+
+                        No expense categories yet.
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- =============================================
+                 SEARCH
+            ============================================== -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <h2>
+                        Search
+                    </h2>
+
+                    <span>
+                        Transactions
+                    </span>
+
+                </div>
+
+
+                <form
+                    action="/search"
+                    method="GET"
+                    class="search-row"
+                >
+
+                    <input
+                        type="text"
+                        name="keyword"
+                        value="{{
+                            search_keyword
+                            or ''
+                        }}"
+                        placeholder="Search category or type..."
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        class="btn btn-purple"
+                    >
+
+                        Search
+
+                    </button>
+
+                </form>
+
+
+                {% if search_keyword %}
+
+                    <div class="search-results">
+
+                        {% if search_results %}
+
+                            {% for result
+                                in search_results %}
+
+                                {% set transaction =
+                                    result.transaction %}
+
+
+                                <div class="search-result">
+
+                                    <div class="result-top">
+
+                                        <span
+                                            class="result-category"
+                                        >
+
+                                            {{
+                                                transaction.category
+                                            }}
+
+                                        </span>
+
+
+                                        <span
+                                            class="
+                                                transaction-amount
+
+                                                {% if
+                                                    transaction.type.lower()
+                                                    == 'income'
+                                                %}
+
+                                                    transaction-income
+
+                                                {% else %}
+
+                                                    transaction-expense
+
+                                                {% endif %}
+                                            "
+                                        >
+
+                                            {% if
+                                                transaction.type.lower()
+                                                == "income"
+                                            %}
+
+                                                +
+
+                                            {% else %}
+
+                                                -
+
+                                            {% endif %}
+
+                                            ₱{{
+                                                "{:,.2f}".format(
+                                                    transaction.amount
+                                                )
+                                            }}
+
+                                        </span>
+
+                                    </div>
+
+
+                                    <div
+                                        class="result-date"
+                                    >
+
+                                        {{
+                                            transaction.type
+                                        }}
+
+                                        {% if
+                                            transaction.date
+                                        %}
+
+                                            ·
+                                            {{
+                                                transaction.date
+                                            }}
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <div class="empty">
+
+                                No transactions matched
+                                "{{ search_keyword }}".
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- =============================================
+                 DATA TOOLS
+            ============================================== -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <h2>
+                        Data Tools
+                    </h2>
+
+                    <span>
+                        Import / Export
+                    </span>
+
+                </div>
+
+
+                <div class="tools">
+
+
+                    <a
+                        href="/export"
+                        class="tool-btn"
+                    >
+
+                        📥 Export CSV
+
+                    </a>
+
+
+                    <label class="tool-btn">
+
+                        📤 Import CSV
+
+                        <form
+                            action="/load-csv"
+                            method="POST"
+                            enctype="multipart/form-data"
+                            style="
+                                display:inline;
+                            "
+                        >
+
+                            <input
+                                class="file-input"
+                                type="file"
+                                name="csv_file"
+                                accept=".csv"
+                                onchange="
+                                    this.form.submit();
+                                "
+                            >
+
+                        </form>
+
+                    </label>
+
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>
