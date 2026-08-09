@@ -383,11 +383,14 @@ def load_csv():
 # ============================================================
 # RUN APPLICATION
 # ============================================================
-
-import threading
-import webview
+# =========================================================
+# RUN APPLICATION
+# =========================================================
 
 if __name__ == '__main__':
+    import threading
+    import webview
+
     # Start Flask in a background thread
     flask_thread = threading.Thread(target=lambda: app.run(port=5000, debug=False, use_reloader=False))
     flask_thread.daemon = True
